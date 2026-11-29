@@ -1,6 +1,6 @@
 ## [1]. Backend language and framework choice
 Date: 2026-09-26
-Status: Decided
+Status: Superseded by [7]
 Context: I need to build a small-medium project with an SQLite database where we have read/write. The stack should be for rapid development, and ready for feature division.
 Decision: The stack that will be used for this project is python as the programming langauge, due to the fact that is really commmon, and is the one in which we have more experience in classes. Then Flask as the microframework since it gives a lot of freedom to organize the project in blueprint without adding extra things. SQLite for the database.
 Alternatives considered: Django can work great for a really big project, but may be overengineering for this one. It work really good, the problem is that it adds an extra step nto blueprint creations, and is not as flexible. 
@@ -18,7 +18,7 @@ Consequences: Dividing the project into package by feature establishes clear bou
 
 ## [3]. A data-model/schema decision in SQLite
 Date: 2026-09-28
-Status: Decided
+Status: Superseded by [7]
 Context: We need to define the schema for clearance and persistance inside the users (vendors) table, for catalog table, and sales tables. The system should enforce relational integrity, while having a legal picture of the orders, ensuring that historical records remain immutable even if a product changes.
 Decision: I am going to use a relational database with SQLite to model the vendors and clients orders and catalog visibility. I decided that the table orderDetails is going to have not only the Foreign Key of  'id_product', but due to store historical snapshots we are going to have also the product information such as: 'code', 'description', and 'unit_price' at the moment of the sale.
 Alternatives considered: An alternative that I had was to use only the Foreign Key of the product in the orderDetails, but if the product changes its price or something else, there would not be a legal picture of what was really sold.
@@ -72,7 +72,7 @@ orderDetails{
 
 ## [4]. Your testing approach
 Date: 2026-10-04
-Status: Decided
+Status: Superseded by [9]
 Context: To state that the program works good, is not only that the happy path works. We need to test each part, we could do unit testing, integration, and E2E. To measure the amount of coverage we have in testing is from all the lines we have how many are running when we test? And for this specific projetc we need at least 70% tested code. 
 Decision: The decision I made was to have a temporary database only for the testing and for each test we have the template. Then the service funtions are easy to try, since we know the parameters, and the returns, so we only need to cll them and assert. And for the routes (APIs) what I did was to create a simulation of a client or running aplication and call each route individualy passing some of the arguments that it needs. So I prioritized all /service.py and tryied to have all the /routes.py, what I could not prioritize was rase value of change == 0, because we cant try that, breaking the database, or making change in it while using the app. 
 Alternatives considered: For testing there are many alternative ways to do each thing, for instance if we want the routes to be unit test instead of integration testing we could mock them. So we could mock the entire process (input, functions, output) and we do not need to run an API call. And another alternative that I had was to use the real database to try the project.
