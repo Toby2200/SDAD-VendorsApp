@@ -224,3 +224,15 @@ SDAD-VendorsApp/
   762736e (the password now comes only from the environment, with no default), rotated the local
   passwords in `.env`, and recreated the local database. Azure uses different passwords, stored only
   as GitHub Actions secrets.
+  - **2026-11-17 – Default TOKEN_SECRET in code.** Commits 4b8834e and 7de00a8 had `dev-token-secret`
+  as a fallback value in `auth/tokens.py`. It was only a local development default and was never used
+  in Azure. **Action:** removed in 78f706c (2026-11-20); `TOKEN_SECRET` now has no default and the
+  service does not start without it. The local value in `.env` is different, and Azure uses a random
+  value generated in Cloud Shell and stored only as a GitHub secret, so the old value protects nothing.
+- **Assignment 1 – Default Flask SECRET_KEY.** `dev-secret-key` was the default `SECRET_KEY` for the
+  session cookie since b3ed5c0 (2026-09-29). The Assignment 1 monolith was never deployed. **Action:**
+  removed from the code in d408fc4 (2026-11-18) when sessions were replaced by signed tokens; the
+  current services do not use `SECRET_KEY`.
+- **Demo users (not a leak).** The vendor emails and passwords in this README and in the seed data are
+  intentionally public mock accounts so the app can be tested. They are not real users and do not
+  give access to anything outside the app
